@@ -138,17 +138,17 @@
 .mobile-view .mobile-care-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);column-gap:9px;row-gap:18px;align-items:start}
 .mobile-view .mobile-care-main-phone{grid-column:2;grid-row:1/4;align-self:center;display:block;width:100%;padding:0;border:0;background:transparent}
 .mobile-view .mobile-care-main-phone>img{display:block;width:100%;height:auto}
-.mobile-view .mobile-care-feature{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;min-height:90px;padding:0;border:0;background:transparent;text-align:center}
+.mobile-view .mobile-care-feature{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;min-height:90px;padding:0;border:0;border-radius:12px;background:transparent;text-align:center}
 .mobile-view .mobile-care-feature.is-left{grid-column:1}.mobile-view .mobile-care-feature.is-right{grid-column:3}
-.mobile-view .mobile-care-feature::after{content:"";position:absolute;top:18px;width:9px;height:1px;background:#a9c0e0}
+.mobile-view .mobile-care-feature::after{content:"";position:absolute;top:18px;width:9px;height:1px;background:#ccd9ec}
 .mobile-view .mobile-care-feature.is-left::after{left:100%}.mobile-view .mobile-care-feature.is-right::after{right:100%}
-.mobile-view .mobile-care-feature-label{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 4px;min-height:40px;padding:6px 5px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;line-height:1.45}
+.mobile-view .mobile-care-feature-label{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-self:center;gap:0 4px;width:fit-content;max-width:100%;min-height:34px;padding:6px 10px;border-radius:999px;background:var(--accent);box-shadow:0 3px 9px #2458a61a;color:#fff;font-size:14px;font-weight:650;line-height:1.45;transition:background .18s ease,box-shadow .18s ease}
 .mobile-view .mobile-care-feature-label>span{display:block;max-width:100%}
-.mobile-view .feature-questions .mobile-care-feature-label{min-height:52px}
-.mobile-view .mobile-care-feature-thumb{display:block;overflow:hidden;width:100%;aspect-ratio:1.65;background:var(--soft);border:1px solid var(--line)}
+.mobile-view .feature-questions .mobile-care-feature-label{padding-block:8px}
+.mobile-view .mobile-care-feature-thumb{display:block;overflow:hidden;width:100%;aspect-ratio:1.65;background:var(--soft);border:0;border-radius:10px;box-shadow:0 3px 12px #132a460d}
 .mobile-view .mobile-care-feature-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .mobile-view .feature-tests .mobile-care-feature-thumb img{object-position:center 35%}
-.mobile-view .mobile-care-feature-thumb.is-tablet{position:relative;aspect-ratio:16/10;border:5px solid var(--ink);border-radius:8px;background:#152b32}
+.mobile-view .mobile-care-feature-thumb.is-tablet{position:relative;aspect-ratio:16/10;border:5px solid var(--ink);border-radius:11px;background:#152b32}
 .mobile-view .mobile-care-feature-thumb.is-tablet img{object-fit:contain;object-position:center}
 .mobile-view .mobile-care-feature:focus-visible{outline-offset:4px}
 .mobile-view .mobile-care-feature:hover .mobile-care-feature-label{background:var(--accent-hover)}
@@ -167,5 +167,5 @@
 .mobile-view .mobile-care-dialog-figure.is-lecture>img{border:9px solid var(--ink);border-radius:12px;background:var(--ink)}
 .mobile-view .mobile-care-dialog-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:14px}
 .mobile-view .mobile-care-dialog-controls button{min-width:58px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--accent)}
-@media(min-width:480px){.mobile-view .mobile-care-overview{column-gap:14px;row-gap:22px}.mobile-view .mobile-care-feature-label{min-height:44px;font-size:16px}.mobile-view .mobile-care-feature::after{width:14px}.mobile-view .mobile-care-feature-thumb{aspect-ratio:1.65}}
-@media(max-width:359px){.mobile-view .mobile-care-overview{column-gap:7px;row-gap:15px}.mobile-view .mobile-care-feature::after{width:7px}.mobile-view .mobile-care-feature-label{padding-inline:3px}.mobile-view .mobile-care-feature-thumb.is-tablet{border-width:4px}.mobile-view .mobile-care-dialog{padding:16px}}
+@media(min-width:480px){.mobile-view .mobile-care-overview{column-gap:14px;row-gap:22px}.mobile-view .mobile-care-feature-label{min-height:36px;font-size:16px}.mobile-view .mobile-care-feature::after{width:14px}.mobile-view .mobile-care-feature-thumb{aspect-ratio:1.65}}
+@media(max-width:359px){.mobile-view .mobile-care-overview{column-gap:7px;row-gap:15px}.mobile-view .mobile-care-feature::after{width:7px}.mobile-view .mobile-care-feature-label{padding-inline:8px}.mobile-view .mobile-care-feature-thumb.is-tablet{border-width:4px}.mobile-view .mobile-care-dialog{padding:16px}}
