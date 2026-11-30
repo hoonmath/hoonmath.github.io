@@ -19,7 +19,7 @@
       else if (view !== 'desktop') document.documentElement.classList.add('view-choice-pending');
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261128-materials-layout">
+  <link rel="stylesheet" href="assets/style.css?v=20261130-weekly-schedule">
   <link rel="stylesheet" href="assets/mobile-view.css?v=20261130-care-restored">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -48,6 +48,7 @@
   <script src="assets/view-choice.js?v=20261127-screen-choice" defer></script>
   <script src="assets/mobile-view.js?v=20261127-promise-clean" defer></script>
   <script src="assets/app.js?v=20261128-cover-first" defer></script>
+  <script src="assets/schedule.js?v=20261130-weekly-schedule" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -95,28 +96,40 @@
     <section id="classes" class="section class-section section-anchor" aria-labelledby="classes-title">
       <div class="container">
         <div class="section-heading-row">
-          <div><p class="eyebrow">수업안내 · CLASS SCHEDULE</p><h2 id="classes-title">시간표 안내</h2></div>
+          <div><p class="eyebrow">수업안내 · CLASS SCHEDULE</p><div class="class-title-row"><h2 id="classes-title">시간표 안내</h2><button type="button" class="button button-dark schedule-overview-trigger" aria-haspopup="dialog" aria-controls="schedule-dialog">최서훈T 시간표 한눈에 보기</button></div></div>
           <a class="button button-outline" href="http://yesum.co.kr/bbs/board.php?bo_table=yb_table04_16" target="_blank" rel="noopener noreferrer" title="공식 시간표 새 창에서 열기">목동 예섬학원 공식 시간표 바로가기</a>
         </div>
         <div class="class-grid">
-          <article class="class-card class-card-daeil" aria-labelledby="class-one-title">
+          <article class="class-card class-card-daeil" data-school="daeil" aria-labelledby="class-one-title">
             <p class="class-academy">목동 예섬학원</p>
             <h3 id="class-one-title"><strong>대일고</strong><span>1학년</span></h3>
             <p class="class-subject">공통수학1 중간고사 대비</p>
             <p class="class-start">개강 <strong>3월 2일</strong></p>
-            <dl class="class-times" aria-label="첫 번째 강좌 수업 시간">
-              <div><dt>화</dt><dd><span>pm</span> 6:00 - 9:30</dd></div>
-              <div><dt>토</dt><dd><span>pm</span> 1:30 - 5:00</dd></div>
+            <h4 class="class-time-label">정규수업</h4>
+            <dl class="class-times" data-schedule-type="class" aria-label="대일고 정규수업 시간">
+              <div data-day="2" data-start="18:00" data-end="21:30"><dt>화</dt><dd>18:00 - 21:30</dd></div>
+              <div data-day="6" data-start="18:00" data-end="21:30"><dt>토</dt><dd>18:00 - 21:30</dd></div>
+            </dl>
+            <h4 class="class-time-label class-clinic-label">클리닉</h4>
+            <dl class="class-times class-clinic-times" data-schedule-type="clinic" aria-label="대일고 클리닉 시간">
+              <div data-day="2" data-start="17:00" data-end="18:00"><dt>화</dt><dd>17:00 - 18:00</dd></div>
+              <div data-day="6" data-start="14:00" data-end="17:00"><dt>토</dt><dd>14:00 - 17:00</dd></div>
             </dl>
           </article>
-          <article class="class-card class-card-gwanak" aria-labelledby="class-two-title">
+          <article class="class-card class-card-gwanak" data-school="gwanak" aria-labelledby="class-two-title">
             <p class="class-academy">목동 예섬학원</p>
             <h3 id="class-two-title"><strong>관악고</strong><span>1학년</span></h3>
             <p class="class-subject">공통수학1 중간고사 대비</p>
             <p class="class-start">개강 <strong>3월 4일</strong></p>
-            <dl class="class-times" aria-label="두 번째 강좌 수업 시간">
-              <div><dt>목</dt><dd><span>pm</span> 6:00 - 9:30</dd></div>
-              <div><dt>토</dt><dd><span>pm</span> 6:00 - 9:30</dd></div>
+            <h4 class="class-time-label">정규수업</h4>
+            <dl class="class-times" data-schedule-type="class" aria-label="관악고 정규수업 시간">
+              <div data-day="4" data-start="18:00" data-end="21:30"><dt>목</dt><dd>18:00 - 21:30</dd></div>
+              <div data-day="6" data-start="09:30" data-end="13:00"><dt>토</dt><dd>09:30 - 13:00</dd></div>
+            </dl>
+            <h4 class="class-time-label class-clinic-label">클리닉</h4>
+            <dl class="class-times class-clinic-times" data-schedule-type="clinic" aria-label="관악고 클리닉 시간">
+              <div data-day="4" data-start="17:00" data-end="18:00"><dt>목</dt><dd>17:00 - 18:00</dd></div>
+              <div data-day="6" data-start="14:00" data-end="17:00"><dt>토</dt><dd>14:00 - 17:00</dd></div>
             </dl>
           </article>
         </div>
@@ -322,5 +335,12 @@
     <p class="book-help">화면을 넘기며 살펴보세요. 작은 글씨는 ‘크게 보기’로 읽을 수 있습니다.</p>
   </dialog>
   <dialog class="preview-pending-dialog" id="preview-pending-dialog" aria-labelledby="preview-pending-title"><button type="button" class="preview-pending-close">닫기</button><h2 id="preview-pending-title">일취월장 모의고사</h2><p>표지 및 내지 미리보기 준비 중입니다.</p></dialog>
+  <dialog id="schedule-dialog" class="schedule-dialog" aria-labelledby="schedule-title">
+    <div class="schedule-dialog-header"><div><p class="eyebrow">2027년 3월 · 목동 예섬학원</p><h2 id="schedule-title">최서훈T 시간표</h2></div><button class="schedule-close" type="button" aria-label="시간표 닫기">닫기 <span aria-hidden="true">×</span></button></div>
+    <div class="schedule-legend" aria-label="시간표 구분"><span class="schedule-key-daeil">대일고 1학년</span><span class="schedule-key-gwanak">관악고 1학년</span><span class="schedule-key-clinic">클리닉</span></div>
+    <p class="schedule-compact-note">수업이 있는 화·목·토요일을 모아 표시합니다.</p>
+    <div class="schedule-table-wrap"><table class="schedule-week-table"><caption class="visually-hidden">2027년 3월 최서훈T 주간 수업 및 클리닉 시간표</caption><thead><tr><th scope="col" class="schedule-axis">시간</th><th scope="col" class="schedule-empty">월</th><th scope="col">화</th><th scope="col" class="schedule-empty">수</th><th scope="col">목</th><th scope="col" class="schedule-empty">금</th><th scope="col">토</th><th scope="col" class="schedule-empty">일</th></tr></thead><tbody></tbody></table></div>
+    <p class="schedule-clinic-summary">클리닉 · 화·목 17:00–18:00 / 토 14:00–17:00</p>
+  </dialog>
 </body>
 </html>
