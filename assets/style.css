@@ -259,3 +259,5 @@ h1{font-family:inherit;font-size:clamp(54px,5.1vw,78px);font-weight:750;line-hei
 #classes .class-card-intro>:not(.class-school-logo){position:relative;z-index:1}
 #classes .class-school-logo{position:absolute;z-index:0;top:0;right:-4px;width:66.666%;height:100%;max-width:none;object-fit:contain;opacity:.13;mix-blend-mode:multiply;pointer-events:none;user-select:none}
 @media(max-width:600px){#classes .class-school-logo{right:-2px;opacity:.12}}
+
+#classes .class-card-gwanak .class-school-logo{transform:scale(1.1);transform-origin:right center}
