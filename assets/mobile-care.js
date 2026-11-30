@@ -21,22 +21,22 @@
     {
       id: 'notices', title: '공지사항', side: 'left', row: 3,
       description: '수업 일정과 보강, 과제·시험 안내를 확인합니다. 학생과 학부모님 모두 수업에 필요한 공지 내용을 언제든지 살펴볼 수 있습니다.',
-      images: [{ src: 'assets/images/care/mobile-care-notices.png', alt: '강의 공지와 보강 수업 안내' }, { src: 'assets/images/care/care-06.png', alt: '과제 안내 상세 화면' }]
+      images: [{ src: 'assets/images/care/mobile-care-notices.png', alt: '강의 공지와 보강 수업 안내' }, { src: 'assets/images/care/mobile-care-homework.png', alt: '과제 안내와 추가 과제 공지' }]
     },
     {
       id: 'tests', title: 'TEST 누적관리', side: 'right', row: 1,
       description: '회차별 테스트 성적과 누적 성적의 흐름을 확인합니다. 테스트별 점수와 학습 변화를 함께 살펴보고, 다음 학습에서 보완할 내용을 점검할 수 있습니다.',
-      images: [{ src: 'assets/images/care/care-01.png', alt: '주간·데일리 테스트와 과제 성적' }, { src: 'assets/images/care/care-02.png', alt: '누적 성적 추이와 학습 현황' }]
+      images: [{ src: 'assets/images/care/care-01.png', alt: '주간·데일리 테스트와 과제 성적' }]
     },
     {
-      id: 'questions', title: '24시간 온라인질의응답', side: 'right', row: 2,
+      id: 'questions', title: '온라인 질의응답', side: 'right', row: 2,
       description: '공부하다 막히는 문제는 시간에 구애받지 않고 질문을 남길 수 있습니다. 질문과 선생님의 답변을 다시 확인하며 이해가 부족한 부분을 보완합니다.',
-      images: [{ src: 'assets/images/care/mobile-care-questions.png', alt: '온라인 질의응답 목록' }, { src: 'assets/images/care/care-11.png', alt: '질문과 답변 상세 화면' }]
+      images: [{ src: 'assets/images/care/mobile-care-questions.png', alt: '온라인 질의응답 목록' }]
     },
     {
       id: 'consultation', title: '상담예약', side: 'right', row: 3,
       description: '상담 가능한 날짜와 시간을 확인하고 예약합니다. 학생의 현재 학습 상태와 목표, 반 선택 등 궁금한 내용을 상담으로 이어갈 수 있습니다.',
-      images: [{ src: 'assets/images/care/care-09.png', alt: '상담 날짜·시간 및 예약 확인' }, { src: 'assets/images/care/care-08.png', alt: '상담 일정 선택' }]
+      images: [{ src: 'assets/images/care/mobile-care-consultation.png', alt: '상담 예약 날짜와 시간 확인' }]
     }
   ];
   const element = (tag, className, text) => {
@@ -139,7 +139,7 @@
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', modal.id);
     const label = element('span', 'mobile-care-feature-label');
-    const words = feature.id === 'questions' ? ['24시간', '온라인 질의응답'] : feature.id === 'tests' ? ['TEST', '누적관리'] : [feature.title];
+    const words = feature.id === 'questions' ? ['온라인', '질의응답'] : feature.id === 'tests' ? ['TEST', '누적관리'] : [feature.title];
     words.forEach((word) => label.append(element('span', '', word)));
     const thumb = element('span', `mobile-care-feature-thumb${feature.id === 'review' ? ' is-tablet' : ''}`);
     const img = makeImage(feature.lecture || feature.images[0]);
