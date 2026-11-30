@@ -138,22 +138,24 @@
   connectors.setAttribute('focusable', 'false');
   board.append(connectors);
   features.forEach((feature) => {
-    const button = element('button', `mobile-care-feature is-${feature.side} feature-${feature.id}`);
-    button.type = 'button';
+    const button = element('div', `mobile-care-feature is-${feature.side} feature-${feature.id}`);
     button.dataset.careFeature = feature.id;
     button.style.gridRow = String(feature.row);
-    button.setAttribute('aria-label', `${feature.title} 설명 보기`);
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-controls', modal.id);
-    const label = element('span', 'mobile-care-feature-label');
+    const label = element('button', 'mobile-care-feature-label');
     const words = feature.id === 'questions' ? ['온라인', '질의응답'] : feature.id === 'tests' ? ['TEST', '누적관리'] : [feature.title];
     words.forEach((word) => label.append(element('span', '', word)));
-    const thumb = element('span', `mobile-care-feature-thumb${feature.id === 'review' ? ' is-tablet' : ''}`);
+    const thumb = element('button', `mobile-care-feature-thumb${feature.id === 'review' ? ' is-tablet' : ''}`);
     const img = makeImage(feature.lecture || feature.images[0]);
     img.alt = '';
     thumb.append(img);
     button.append(label, thumb);
-    button.addEventListener('click', () => openFeature(feature, button));
+    [label, thumb].forEach((trigger, index) => {
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label', `${feature.title} ${index ? '사진 확대' : '설명 보기'}`);
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', modal.id);
+      trigger.addEventListener('click', () => openFeature(feature, trigger));
+    });
     board.append(button);
   });
   const overview = element('div', 'mobile-care-map');
@@ -178,33 +180,27 @@
     features.forEach((feature) => {
       const button = board.querySelector(`[data-care-feature="${feature.id}"]`);
       const label = button.querySelector('.mobile-care-feature-label').getBoundingClientRect();
-      const column = button.getBoundingClientRect();
       const left = feature.side === 'left';
       const fromX = (left ? label.right + 3 : label.left - 3) - bounds.left;
       const fromY = label.top + label.height / 2 - bounds.top;
       const [x, y] = screenTargets[feature.id];
       const targetX = phone.left + phone.width * x - bounds.left;
       const targetY = phone.top + phone.height * y - bounds.top;
-      const gap = left ? phone.left - column.right : column.left - phone.right;
-      const lane = feature.row === 1 ? 0.25 : feature.row === 2 ? 0.55 : 0.8;
-      const gutterX = (left ? column.right + gap * lane : column.left - gap * lane) - bounds.left;
-      const points = [[fromX, fromY], [gutterX, fromY]];
-      // Enter central controls from the empty strip beneath them, avoiding adjacent cards.
-      if (feature.id === 'resources' || feature.id === 'questions') {
-        const approachY = phone.top + phone.height * (feature.id === 'resources' ? 0.755 : 0.855) - bounds.top;
-        points.push([gutterX, approachY], [targetX, approachY], [targetX, targetY]);
-      } else {
-        points.push([gutterX, targetY], [targetX, targetY]);
-      }
-      const line = document.createElementNS(svgNamespace, 'polyline');
+      const line = document.createElementNS(svgNamespace, 'line');
       line.dataset.careConnector = feature.id;
-      line.setAttribute('points', points.map((point) => point.join(',')).join(' '));
-      const dot = document.createElementNS(svgNamespace, 'circle');
-      dot.dataset.careTarget = feature.id;
-      dot.setAttribute('cx', targetX);
-      dot.setAttribute('cy', targetY);
-      dot.setAttribute('r', '2');
-      shapes.push(line, dot);
+      line.setAttribute('x1', fromX);
+      line.setAttribute('y1', fromY);
+      line.setAttribute('x2', targetX);
+      line.setAttribute('y2', targetY);
+      shapes.push(line);
+      [['careSource', fromX, fromY], ['careTarget', targetX, targetY]].forEach(([key, cx, cy]) => {
+        const dot = document.createElementNS(svgNamespace, 'circle');
+        dot.dataset[key] = feature.id;
+        dot.setAttribute('cx', cx);
+        dot.setAttribute('cy', cy);
+        dot.setAttribute('r', '1.75');
+        shapes.push(dot);
+      });
     });
     connectors.replaceChildren(...shapes);
   };
