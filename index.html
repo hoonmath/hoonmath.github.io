@@ -19,7 +19,7 @@
       else if (view !== 'desktop') document.documentElement.classList.add('view-choice-pending');
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261130-weekly-schedule">
+  <link rel="stylesheet" href="assets/style.css?v=20261130-schedule-columns">
   <link rel="stylesheet" href="assets/mobile-view.css?v=20261130-care-restored">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -105,32 +105,44 @@
             <h3 id="class-one-title"><strong>대일고</strong><span>1학년</span></h3>
             <p class="class-subject">공통수학1 중간고사 대비</p>
             <p class="class-start">개강 <strong>3월 2일</strong></p>
-            <h4 class="class-time-label">정규수업</h4>
-            <dl class="class-times" data-schedule-type="class" aria-label="대일고 정규수업 시간">
-              <div data-day="2" data-start="18:00" data-end="21:30"><dt>화</dt><dd>18:00 - 21:30</dd></div>
-              <div data-day="6" data-start="18:00" data-end="21:30"><dt>토</dt><dd>18:00 - 21:30</dd></div>
-            </dl>
-            <h4 class="class-time-label class-clinic-label">클리닉</h4>
-            <dl class="class-times class-clinic-times" data-schedule-type="clinic" aria-label="대일고 클리닉 시간">
-              <div data-day="2" data-start="17:00" data-end="18:00"><dt>화</dt><dd>17:00 - 18:00</dd></div>
-              <div data-day="6" data-start="14:00" data-end="17:00"><dt>토</dt><dd>14:00 - 17:00</dd></div>
-            </dl>
+            <div class="class-time-columns">
+              <div class="class-time-group class-time-regular">
+    <h4 class="class-time-label">정규수업</h4>
+                <dl class="class-times" data-schedule-type="class" aria-label="대일고 정규수업 시간">
+                  <div data-day="2" data-start="18:00" data-end="21:30"><dt>화</dt><dd>18:00–21:30</dd></div>
+                  <div data-day="6" data-start="18:00" data-end="21:30"><dt>토</dt><dd>18:00–21:30</dd></div>
+                </dl>
+              </div>
+              <div class="class-time-group class-time-clinic">
+    <h4 class="class-time-label class-clinic-label">클리닉</h4>
+                <dl class="class-times class-clinic-times" data-schedule-type="clinic" aria-label="대일고 클리닉 시간">
+                  <div data-day="2" data-start="17:00" data-end="18:00"><dt>화</dt><dd>17:00–18:00</dd></div>
+                  <div data-day="6" data-start="14:00" data-end="17:00"><dt>토</dt><dd>14:00–17:00</dd></div>
+                </dl>
+              </div>
+            </div>
           </article>
           <article class="class-card class-card-gwanak" data-school="gwanak" aria-labelledby="class-two-title">
             <p class="class-academy">목동 예섬학원</p>
             <h3 id="class-two-title"><strong>관악고</strong><span>1학년</span></h3>
             <p class="class-subject">공통수학1 중간고사 대비</p>
             <p class="class-start">개강 <strong>3월 4일</strong></p>
-            <h4 class="class-time-label">정규수업</h4>
-            <dl class="class-times" data-schedule-type="class" aria-label="관악고 정규수업 시간">
-              <div data-day="4" data-start="18:00" data-end="21:30"><dt>목</dt><dd>18:00 - 21:30</dd></div>
-              <div data-day="6" data-start="09:30" data-end="13:00"><dt>토</dt><dd>09:30 - 13:00</dd></div>
-            </dl>
-            <h4 class="class-time-label class-clinic-label">클리닉</h4>
-            <dl class="class-times class-clinic-times" data-schedule-type="clinic" aria-label="관악고 클리닉 시간">
-              <div data-day="4" data-start="17:00" data-end="18:00"><dt>목</dt><dd>17:00 - 18:00</dd></div>
-              <div data-day="6" data-start="14:00" data-end="17:00"><dt>토</dt><dd>14:00 - 17:00</dd></div>
-            </dl>
+            <div class="class-time-columns">
+              <div class="class-time-group class-time-regular">
+    <h4 class="class-time-label">정규수업</h4>
+                <dl class="class-times" data-schedule-type="class" aria-label="관악고 정규수업 시간">
+                  <div data-day="4" data-start="18:00" data-end="21:30"><dt>목</dt><dd>18:00–21:30</dd></div>
+                  <div data-day="6" data-start="09:30" data-end="13:00"><dt>토</dt><dd>09:30–13:00</dd></div>
+                </dl>
+              </div>
+              <div class="class-time-group class-time-clinic">
+    <h4 class="class-time-label class-clinic-label">클리닉</h4>
+                <dl class="class-times class-clinic-times" data-schedule-type="clinic" aria-label="관악고 클리닉 시간">
+                  <div data-day="4" data-start="17:00" data-end="18:00"><dt>목</dt><dd>17:00–18:00</dd></div>
+                  <div data-day="6" data-start="14:00" data-end="17:00"><dt>토</dt><dd>14:00–17:00</dd></div>
+                </dl>
+              </div>
+            </div>
           </article>
         </div>
       </div>
