@@ -79,20 +79,20 @@
 
   const schoolEvents = {
     daeil: [
-      { day: 2, start: '18:00', end: '21:30', type: 'daeil', title: '대일고', grade: '1학년' },
-      { day: 2, start: '17:00', end: '18:00', type: 'clinic', title: '클리닉' },
+      { day: 2, start: '18:00', end: '21:30', type: 'daeil', title: '최서훈T 수학' },
+      { day: 2, start: '17:00', end: '18:00', type: 'clinic', title: '최서훈T 수학 클리닉' },
       { day: 3, start: '18:30', end: '22:00', type: 'subject', teacher: '김형진T', title: '통합과학' },
-      { day: 6, start: '14:00', end: '17:00', type: 'clinic', title: '클리닉' },
-      { day: 6, start: '18:00', end: '21:30', type: 'daeil', title: '대일고', grade: '1학년' },
+      { day: 6, start: '14:00', end: '17:00', type: 'clinic', title: '최서훈T 수학 클리닉' },
+      { day: 6, start: '18:00', end: '21:30', type: 'daeil', title: '최서훈T 수학' },
       { day: 7, start: '09:30', end: '13:00', type: 'subject', teacher: '김도윤T', title: '영어' },
       { day: 7, start: '14:00', end: '17:00', type: 'subject', teacher: '진수빈T', title: '국어' }
     ],
     gwanak: [
       { day: 2, start: '18:30', end: '22:00', type: 'subject', teacher: '김형진T', title: '통합과학' },
-      { day: 4, start: '17:00', end: '18:00', type: 'clinic', title: '클리닉' },
-      { day: 4, start: '18:00', end: '21:30', type: 'gwanak', title: '관악고', grade: '1학년' },
-      { day: 6, start: '09:30', end: '13:00', type: 'gwanak', title: '관악고', grade: '1학년' },
-      { day: 6, start: '14:00', end: '17:00', type: 'clinic', title: '클리닉' },
+      { day: 4, start: '17:00', end: '18:00', type: 'clinic', title: '최서훈T 수학 클리닉' },
+      { day: 4, start: '18:00', end: '21:30', type: 'gwanak', title: '최서훈T 수학' },
+      { day: 6, start: '09:30', end: '13:00', type: 'gwanak', title: '최서훈T 수학' },
+      { day: 6, start: '14:00', end: '17:00', type: 'clinic', title: '최서훈T 수학 클리닉' },
       { day: 6, start: '18:00', end: '21:00', type: 'subject', teacher: '김소윤T', title: '국어' },
       { day: 7, start: '14:00', end: '17:00', type: 'subject', teacher: '서지혜T', title: '영어' }
     ]
