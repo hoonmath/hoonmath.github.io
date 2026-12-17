@@ -261,3 +261,44 @@ h1{font-family:inherit;font-size:clamp(54px,5.1vw,78px);font-weight:750;line-hei
 @media(max-width:600px){#classes .class-school-logo{right:-2px;opacity:.12}}
 
 #classes .class-card-gwanak .class-school-logo{transform:scale(1.27);transform-origin:right center}
+
+/* The schedule dialog switches between the teacher overview and school views. */
+.schedule-dialog-header{align-items:flex-start}
+.schedule-dialog-heading{min-width:0;flex-shrink:0}
+.schedule-dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.schedule-view-tabs{display:flex;align-items:center;gap:6px}
+.schedule-view-tab{min-height:42px;padding:8px 12px;border:1px solid #c8d6ea;background:#fff;color:var(--ink);font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap}
+.schedule-view-tab.is-active{border-color:var(--ink);background:var(--ink);color:#fff}
+.schedule-view-tab-daeil{border-color:var(--schedule-daeil);background:var(--schedule-daeil-soft);color:var(--schedule-daeil)}
+.schedule-view-tab-daeil.is-active{border-color:var(--schedule-daeil);background:var(--schedule-daeil);color:#fff}
+.schedule-view-tab-gwanak{border-color:var(--schedule-gwanak);background:var(--schedule-gwanak-soft);color:var(--schedule-gwanak)}
+.schedule-view-tab-gwanak.is-active{border-color:var(--schedule-gwanak);background:var(--schedule-gwanak);color:#fff}
+.schedule-view-tab:focus-visible{outline:3px solid #d49d00;outline-offset:2px}
+.schedule-view-panel[hidden]{display:none!important}
+.schedule-school-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}
+.schedule-school-heading h3{display:flex;align-items:center;gap:9px;margin:0;color:var(--ink);font-size:20px;line-height:1.4}
+.schedule-school-heading img{width:30px;height:30px;object-fit:contain}
+.schedule-school-heading time{flex-shrink:0;padding:5px 10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:13px;font-weight:700}
+.schedule-key-other::before{border-color:#252b35!important;background:#fff!important}
+.schedule-week-table td.schedule-event-subject{border-color:#bac3d0;background:#fff;color:#111820}
+.schedule-event-teacher{display:block;font-size:12px;font-weight:650;line-height:1.35}
+.schedule-event-subject>strong{font-size:15px}
+.schedule-school-table .schedule-axis{width:64px}
+@media(max-width:700px){
+  .schedule-dialog-header{flex-direction:column;gap:10px}
+  .schedule-dialog-actions{width:100%;justify-content:space-between;gap:7px}
+  .schedule-view-tabs{flex:1;min-width:0;gap:4px}
+  .schedule-view-tab{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;font-size:11px;white-space:normal}
+  .schedule-school-heading{margin-top:13px}
+  .schedule-school-heading h3{font-size:17px}
+  .schedule-school-heading img{width:26px;height:26px}
+  .schedule-school-heading time{padding:4px 8px;font-size:12px}
+  .schedule-school-table .schedule-axis{width:43px;font-size:10px}
+  .schedule-school-table th,.schedule-school-table td{height:19px}
+  .schedule-school-table thead th{height:28px;font-size:12px}
+  .schedule-school-table td.schedule-event{padding:2px 1px}
+  .schedule-school-table .schedule-event>strong{font-size:11px;line-height:1.3}
+  .schedule-school-table .schedule-event-grade{font-size:10px;line-height:1.3}
+  .schedule-school-table .schedule-event-time{margin-top:2px;font-size:9px;white-space:normal;line-height:1.25}
+  .schedule-school-table .schedule-event-teacher{font-size:9px;line-height:1.25}
+}

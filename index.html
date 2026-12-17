@@ -19,7 +19,7 @@
       else if (view !== 'desktop') document.documentElement.classList.add('view-choice-pending');
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=20261201-gwanak-logo-size">
+  <link rel="stylesheet" href="assets/style.css?v=20261217-school-schedules">
   <link rel="stylesheet" href="assets/mobile-view.css?v=20261130-care-restored">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -48,7 +48,7 @@
   <script src="assets/view-choice.js?v=20261127-screen-choice" defer></script>
   <script src="assets/mobile-view.js?v=20261127-promise-clean" defer></script>
   <script src="assets/app.js?v=20261128-cover-first" defer></script>
-  <script src="assets/schedule.js?v=20261130-weekly-schedule" defer></script>
+  <script src="assets/schedule.js?v=20261217-school-schedules" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -96,7 +96,7 @@
     <section id="classes" class="section class-section section-anchor" aria-labelledby="classes-title">
       <div class="container">
         <div class="section-heading-row">
-          <div><p class="eyebrow">수업안내 · CLASS SCHEDULE</p><div class="class-title-row"><h2 id="classes-title">시간표 안내</h2><button type="button" class="button button-dark schedule-overview-trigger" aria-haspopup="dialog" aria-controls="schedule-dialog">최서훈T 시간표 한눈에 보기</button></div></div>
+          <div><p class="eyebrow">수업안내 · CLASS SCHEDULE</p><div class="class-title-row"><h2 id="classes-title">시간표 안내</h2><button type="button" class="button button-dark schedule-overview-trigger" aria-haspopup="dialog" aria-controls="schedule-dialog">학교별 시간표 한눈에 보기</button></div></div>
           <a class="button button-outline" href="http://yesum.co.kr/bbs/board.php?bo_table=yb_table04_16" target="_blank" rel="noopener noreferrer" title="공식 시간표 새 창에서 열기">목동 예섬학원 공식 시간표 바로가기</a>
         </div>
         <div class="class-grid">
@@ -354,11 +354,33 @@
   </dialog>
   <dialog class="preview-pending-dialog" id="preview-pending-dialog" aria-labelledby="preview-pending-title"><button type="button" class="preview-pending-close">닫기</button><h2 id="preview-pending-title">일취월장 모의고사</h2><p>표지 및 내지 미리보기 준비 중입니다.</p></dialog>
   <dialog id="schedule-dialog" class="schedule-dialog" aria-labelledby="schedule-title">
-    <div class="schedule-dialog-header"><div><p class="eyebrow">2027년 3월 · 목동 예섬학원</p><h2 id="schedule-title">최서훈T 시간표</h2></div><button class="schedule-close" type="button" aria-label="시간표 닫기">닫기 <span aria-hidden="true">×</span></button></div>
-    <div class="schedule-legend" aria-label="시간표 구분"><span class="schedule-key-daeil">대일고 1학년</span><span class="schedule-key-gwanak">관악고 1학년</span><span class="schedule-key-clinic">클리닉</span></div>
-    <p class="schedule-compact-note">수업이 있는 화·목·토요일을 모아 표시합니다.</p>
-    <div class="schedule-table-wrap"><table class="schedule-week-table"><caption class="visually-hidden">2027년 3월 최서훈T 주간 수업 및 클리닉 시간표</caption><thead><tr><th scope="col" class="schedule-axis">시간</th><th scope="col" class="schedule-empty">월</th><th scope="col">화</th><th scope="col" class="schedule-empty">수</th><th scope="col">목</th><th scope="col" class="schedule-empty">금</th><th scope="col">토</th><th scope="col" class="schedule-empty">일</th></tr></thead><tbody></tbody></table></div>
-    <p class="schedule-clinic-summary">클리닉 · 화·목 17:00–18:00 / 토 14:00–17:00</p>
+    <div class="schedule-dialog-header">
+      <div class="schedule-dialog-heading"><p class="eyebrow">2027년 3월 · 목동 예섬학원</p><h2 id="schedule-title">최서훈T 시간표</h2></div>
+      <div class="schedule-dialog-actions">
+        <div class="schedule-view-tabs" role="tablist" aria-label="학교별 시간표 선택">
+          <button type="button" class="schedule-view-tab is-active" id="schedule-tab-teacher" role="tab" aria-selected="true" aria-controls="schedule-panel-teacher" tabindex="0" data-schedule-view="teacher">최서훈T 시간표</button>
+          <button type="button" class="schedule-view-tab schedule-view-tab-daeil" id="schedule-tab-daeil" role="tab" aria-selected="false" aria-controls="schedule-panel-daeil" tabindex="-1" data-schedule-view="daeil">대일고 시간표</button>
+          <button type="button" class="schedule-view-tab schedule-view-tab-gwanak" id="schedule-tab-gwanak" role="tab" aria-selected="false" aria-controls="schedule-panel-gwanak" tabindex="-1" data-schedule-view="gwanak">관악고 시간표</button>
+        </div>
+        <button class="schedule-close" type="button" aria-label="시간표 닫기">닫기 <span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <section class="schedule-view-panel" id="schedule-panel-teacher" role="tabpanel" aria-labelledby="schedule-tab-teacher" data-schedule-panel="teacher">
+      <div class="schedule-legend" aria-label="시간표 구분"><span class="schedule-key-daeil">대일고 1학년</span><span class="schedule-key-gwanak">관악고 1학년</span><span class="schedule-key-clinic">클리닉</span></div>
+      <p class="schedule-compact-note">수업이 있는 화·목·토요일을 모아 표시합니다.</p>
+      <div class="schedule-table-wrap"><table class="schedule-week-table"><caption class="visually-hidden">2027년 3월 최서훈T 주간 수업 및 클리닉 시간표</caption><thead><tr><th scope="col" class="schedule-axis">시간</th><th scope="col" class="schedule-empty">월</th><th scope="col">화</th><th scope="col" class="schedule-empty">수</th><th scope="col">목</th><th scope="col" class="schedule-empty">금</th><th scope="col">토</th><th scope="col" class="schedule-empty">일</th></tr></thead><tbody></tbody></table></div>
+      <p class="schedule-clinic-summary">클리닉 · 화·목 17:00–18:00 / 토 14:00–17:00</p>
+    </section>
+    <section class="schedule-view-panel" id="schedule-panel-daeil" role="tabpanel" aria-labelledby="schedule-tab-daeil" data-schedule-panel="daeil" hidden>
+      <div class="schedule-school-heading"><h3><img src="assets/brand/schools/daeil.png" alt="" aria-hidden="true">대일고 시간표</h3><time datetime="2027-03">2027년 3월</time></div>
+      <div class="schedule-legend" aria-label="시간표 구분"><span class="schedule-key-daeil">대일고 수학 1학년</span><span class="schedule-key-clinic">클리닉</span><span class="schedule-key-other">영어 · 국어 · 통합과학</span></div>
+      <div class="schedule-table-wrap"><table class="schedule-week-table schedule-school-table"><caption class="visually-hidden">2027년 3월 대일고 1학년 과목별 시간표</caption><thead><tr><th scope="col" class="schedule-axis">시간</th><th scope="col" class="schedule-empty">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col" class="schedule-empty">목</th><th scope="col" class="schedule-empty">금</th><th scope="col">토</th><th scope="col">일</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="schedule-view-panel" id="schedule-panel-gwanak" role="tabpanel" aria-labelledby="schedule-tab-gwanak" data-schedule-panel="gwanak" hidden>
+      <div class="schedule-school-heading"><h3><img src="assets/brand/schools/gwanak.png" alt="" aria-hidden="true">관악고 시간표</h3><time datetime="2027-03">2027년 3월</time></div>
+      <div class="schedule-legend" aria-label="시간표 구분"><span class="schedule-key-gwanak">관악고 수학 1학년</span><span class="schedule-key-clinic">클리닉</span><span class="schedule-key-other">영어 · 국어 · 통합과학</span></div>
+      <div class="schedule-table-wrap"><table class="schedule-week-table schedule-school-table"><caption class="visually-hidden">2027년 3월 관악고 1학년 과목별 시간표</caption><thead><tr><th scope="col" class="schedule-axis">시간</th><th scope="col" class="schedule-empty">월</th><th scope="col">화</th><th scope="col" class="schedule-empty">수</th><th scope="col">목</th><th scope="col" class="schedule-empty">금</th><th scope="col">토</th><th scope="col">일</th></tr></thead><tbody></tbody></table></div>
+    </section>
   </dialog>
 </body>
 </html>
