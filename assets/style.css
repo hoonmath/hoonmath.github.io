@@ -289,3 +289,28 @@ h1{font-family:inherit;font-size:clamp(54px,5.1vw,78px);font-weight:750;line-hei
   .schedule-school-table .schedule-event-time{margin-top:2px;font-size:9px;white-space:normal;line-height:1.25}
   .schedule-school-table .schedule-event-teacher{font-size:9px;line-height:1.25}
 }
+#classes .class-presentation-action{display:flex;justify-content:center;margin-top:22px}
+#classes .class-presentation-trigger{min-height:54px;padding:12px 22px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:750;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#classes .class-card-daeil .class-presentation-trigger{border-color:var(--schedule-daeil);color:var(--schedule-daeil)}
+#classes .class-card-gwanak .class-presentation-trigger{border-color:var(--schedule-gwanak);color:var(--schedule-gwanak)}
+#classes .class-presentation-trigger:hover{background:var(--class-color);border-color:var(--class-color);color:#fff}
+#classes .class-presentation-trigger span{margin-left:8px;font-size:.85em}
+.class-video-dialog{width:min(1120px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:#fff;color:var(--ink);box-shadow:0 20px 90px #132a4655}
+.class-video-dialog::backdrop{background:#10213bcc;backdrop-filter:blur(4px)}
+.class-video-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.class-video-header h2{font-size:24px;font-weight:800}
+.class-video-close{min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.class-video-close span{margin-left:8px;font-size:24px;vertical-align:middle}
+.class-video-frame{position:relative;display:grid;place-items:center;min-height:260px;aspect-ratio:16/9;background:#101521}
+.class-video-frame iframe{display:block;width:100%;height:100%;min-height:260px;border:0}
+.class-video-frame iframe[hidden]{display:none}
+.class-video-pending{padding:24px;color:#fff;font-size:18px;text-align:center}
+@media(max-width:600px){
+  #classes .class-presentation-action{margin-top:18px}
+  #classes .class-presentation-trigger{width:100%;min-height:50px;font-size:16px}
+  .class-video-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+  .class-video-header{padding:14px 16px}
+  .class-video-header h2{font-size:20px}
+  .class-video-frame,.class-video-frame iframe{min-height:190px}
+  .class-video-pending{font-size:16px}
+}

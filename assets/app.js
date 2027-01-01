@@ -423,6 +423,50 @@
     });
   });
 
+  const classVideoDialog = document.querySelector('#class-video-dialog');
+  if (classVideoDialog) {
+    const classVideoTitle = classVideoDialog.querySelector('#class-video-title');
+    const classVideoFrame = classVideoDialog.querySelector('iframe');
+    const classVideoPending = classVideoDialog.querySelector('.class-video-pending');
+    let classVideoOpener = null;
+    const videoTitle = { daeil: '대일고 반 설명회', gwanak: '관악고 반 설명회' };
+    const youtubeEmbedUrl = (rawUrl) => {
+      if (!rawUrl) return '';
+      try {
+        const url = new URL(rawUrl);
+        let videoId = '';
+        if (url.hostname === 'youtu.be' || url.hostname.endsWith('.youtu.be')) videoId = url.pathname.split('/').filter(Boolean)[0] || '';
+        else if (url.hostname.includes('youtube.com')) {
+          videoId = url.searchParams.get('v') || (url.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? '');
+        }
+        return /^[A-Za-z0-9_-]{11}$/.test(videoId) ? `https://www.youtube-nocookie.com/embed/${videoId}` : '';
+      } catch { return ''; }
+    };
+    document.querySelectorAll('[data-class-video]').forEach((button) => {
+      button.addEventListener('click', () => {
+        classVideoOpener = button;
+        const school = button.dataset.classVideo;
+        const title = videoTitle[school] || '반 설명회';
+        classVideoTitle.textContent = title;
+        classVideoFrame.title = `${title} 영상`;
+        const embedUrl = youtubeEmbedUrl(button.dataset.youtubeUrl?.trim());
+        classVideoFrame.hidden = !embedUrl;
+        classVideoPending.hidden = !!embedUrl;
+        classVideoFrame.src = embedUrl ? `${embedUrl}?autoplay=1&rel=0` : '';
+        classVideoDialog.showModal();
+      });
+    });
+    classVideoDialog.querySelector('.class-video-close').addEventListener('click', () => classVideoDialog.close());
+    classVideoDialog.addEventListener('click', (event) => {
+      const rect = classVideoDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) classVideoDialog.close();
+    });
+    classVideoDialog.addEventListener('close', () => {
+      classVideoFrame.src = '';
+      classVideoOpener?.focus({ preventScroll: true });
+    });
+  }
+
   if ('IntersectionObserver' in window && navigation) {
     const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
     const observer = new IntersectionObserver((entries) => {
