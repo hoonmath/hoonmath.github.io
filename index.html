@@ -16,7 +16,7 @@
   <script>
     (() => {
       const view = new URLSearchParams(location.search).get('view');
-      if (view === 'mobile') document.documentElement.classList.add('mobile-view');
+      if (view !== 'desktop') document.documentElement.classList.add('mobile-view');
     })();
   </script>
   <link rel="stylesheet" href="assets/style.css?v=20270101-search-visible-home">
