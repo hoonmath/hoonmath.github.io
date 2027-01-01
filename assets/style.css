@@ -326,3 +326,17 @@ h1{font-family:inherit;font-size:clamp(54px,5.1vw,78px);font-weight:750;line-hei
 #classes .class-card-gwanak .class-school-logo{transform:translateY(-50%)}
 @media(max-width:600px){#classes .class-presentation-action{margin:0}#classes .class-presentation-trigger{width:auto;min-height:42px;padding:8px 10px;font-size:13px}#classes .class-school-logo{right:4px;width:54%;height:100%;opacity:.075}}
 @media(max-width:359px){#classes .class-card-intro{column-gap:6px}#classes .class-academy{font-size:12px}#classes .class-presentation-trigger{padding:7px 8px;font-size:11px}}
+/* Align each school presentation button with its class summary. */
+#classes .class-card-intro{display:block}
+#classes .class-info-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:10px}
+#classes .class-info-row .class-summary{min-width:0}
+#classes .class-info-row h3{margin-top:0}
+#classes .class-info-row .class-subject{margin-top:8px}
+#classes .class-exam-term{margin-top:4px;color:var(--muted);font-size:15px;line-height:1.6;font-weight:500}
+#classes .class-info-row .class-presentation-action{display:flex;justify-content:flex-end;margin:0}
+#classes .class-presentation-trigger{min-height:50px;padding:10px 16px;background:var(--class-color);border-color:var(--class-color);color:#fff;font-size:15px}
+#classes .class-presentation-trigger:hover{background:#fff;border-color:var(--class-color);color:var(--class-color)}
+#classes .class-presentation-trigger span{color:inherit}
+#classes .class-start{margin-top:22px}
+@media(max-width:700px){#classes .class-info-row{grid-template-columns:minmax(0,1fr);gap:0}#classes .class-info-row .class-presentation-action{justify-content:flex-end;margin-top:12px}#classes .class-presentation-trigger{min-height:46px;padding:9px 14px;font-size:14px}}
+@media(max-width:359px){#classes .class-exam-term{font-size:13px}#classes .class-presentation-trigger{font-size:13px;padding:8px 12px}}
