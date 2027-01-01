@@ -314,3 +314,15 @@ h1{font-family:inherit;font-size:clamp(54px,5.1vw,78px);font-weight:750;line-hei
   .class-video-frame,.class-video-frame iframe{min-height:190px}
   .class-video-pending{font-size:16px}
 }
+/* Keep the school presentation action beside the academy label, with the mark as a faint card backdrop. */
+#classes .class-card-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"academy action" "title title" "subject subject" "start start";column-gap:12px;align-items:start}
+#classes .class-card-intro .class-academy{grid-area:academy;align-self:center;margin:0}
+#classes .class-card-intro h3{grid-area:title}
+#classes .class-card-intro .class-subject{grid-area:subject}
+#classes .class-card-intro .class-start{grid-area:start}
+#classes .class-presentation-action{grid-area:action;position:relative;z-index:2;justify-content:flex-end;align-self:center;margin:0}
+#classes .class-presentation-trigger{min-height:46px;padding:9px 14px;font-size:15px;white-space:nowrap;background:#ffffffeb}
+#classes .class-school-logo{top:50%;right:8px;width:49%;height:110%;transform:translateY(-50%);opacity:.09;mix-blend-mode:multiply}
+#classes .class-card-gwanak .class-school-logo{transform:translateY(-50%)}
+@media(max-width:600px){#classes .class-presentation-action{margin:0}#classes .class-presentation-trigger{width:auto;min-height:42px;padding:8px 10px;font-size:13px}#classes .class-school-logo{right:4px;width:54%;height:100%;opacity:.075}}
+@media(max-width:359px){#classes .class-card-intro{column-gap:6px}#classes .class-academy{font-size:12px}#classes .class-presentation-trigger{padding:7px 8px;font-size:11px}}
