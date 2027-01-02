@@ -340,3 +340,7 @@ h1{font-family:inherit;font-size:clamp(54px,5.1vw,78px);font-weight:750;line-hei
 #classes .class-start{margin-top:22px}
 @media(max-width:700px){#classes .class-info-row{grid-template-columns:minmax(0,1fr);gap:0}#classes .class-info-row .class-presentation-action{justify-content:flex-end;margin-top:12px}#classes .class-presentation-trigger{min-height:46px;padding:9px 14px;font-size:14px}}
 @media(max-width:359px){#classes .class-exam-term{font-size:13px}#classes .class-presentation-trigger{font-size:13px;padding:8px 12px}}
+/* School specific materials remain paired with the shared library in each school filter. */
+#materials .material-kind-details{flex:1 0 100%;font-weight:600}
+#materials .material-description p.material-keyline{color:var(--ink);font-size:1.05rem;line-height:1.65;font-weight:700}
+@media(max-width:600px){#materials .filter-group{max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#materials .filter-group::-webkit-scrollbar{display:none}#materials .filter-button{flex:0 0 auto}#materials .material-description p.material-keyline{font-size:.9375rem;line-height:1.6}}

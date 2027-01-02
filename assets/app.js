@@ -38,7 +38,12 @@
         item.classList.toggle('active', active);
         item.setAttribute('aria-pressed', String(active));
       });
-      materials.forEach((item) => { item.hidden = category !== 'all' && item.dataset.category !== category; });
+      const school = category.endsWith('-school') ? category.slice(0, -'-school'.length) : '';
+      materials.forEach((item) => {
+        item.hidden = school
+          ? Boolean(item.dataset.school && item.dataset.school !== school)
+          : category !== 'all' && item.dataset.category !== category;
+      });
       const status = document.querySelector('#filter-status');
       if (status) status.textContent = `${button.textContent} 교재 ${materials.filter((item) => !item.hidden).length}종을 표시합니다.`;
     });

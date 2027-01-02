@@ -131,3 +131,7 @@
 @media(max-width:389px){.mobile-view .hero-inner{grid-template-columns:minmax(0,1fr) 144px;column-gap:10px}.mobile-view h1{font-size:28px}}
 @media(max-width:359px){.mobile-view .hero-inner{grid-template-columns:minmax(0,1fr) 128px;column-gap:8px}.mobile-view h1{font-size:25px}.mobile-view .hero-signature{font-size:20px}}
 @media print{.mobile-view main>section[hidden],.mobile-view .class-card[hidden],.mobile-view .roadmap>li[hidden]{display:block!important}.mobile-view .mobile-page-nav,.mobile-view .mobile-home-menu,.mobile-view .mobile-home-link,.mobile-view .mobile-options,.mobile-view .mobile-contact{display:none!important}}
+.mobile-view #materials .filter-group{max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.mobile-view #materials .filter-group::-webkit-scrollbar{display:none}
+.mobile-view #materials .filter-button{flex:0 0 auto}
+.mobile-view #materials .material-description p.material-keyline{font-size:.9375rem;line-height:1.6;color:var(--ink);font-weight:700}
