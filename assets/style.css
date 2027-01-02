@@ -1,4 +1,5 @@
 @charset "UTF-8";
+.lightbox-gallery-source{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
 :root{--ink:#132a46;--muted:#52657e;--accent:#2458a6;--accent-hover:#17417f;--accent-soft:#edf3ff;--line:#dce4f0;--soft:#f5f8fd;--paper:#fff;--container:1320px;--header:84px;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px)}

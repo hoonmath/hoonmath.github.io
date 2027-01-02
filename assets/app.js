@@ -57,7 +57,9 @@
     image.src = anchor.href;
     image.alt = anchor.dataset.caption;
     const images = visibleImages();
-    caption.textContent = `${anchor.dataset.caption} (${images.indexOf(anchor) + 1} / ${images.length})`;
+    caption.textContent = anchor.dataset.gallery === 'school-mock'
+      ? anchor.dataset.caption
+      : `${anchor.dataset.caption} (${images.indexOf(anchor) + 1} / ${images.length})`;
     const isCare = !!anchor.closest('#care');
     dialog.classList.toggle('lightbox-care', isCare);
     dialog.querySelector('[data-lightbox-heading]').textContent = isCare ? 'LEARNING CARE · 이용 화면' : 'CLASS MATERIALS · 교재 표지';
